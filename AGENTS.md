@@ -88,7 +88,7 @@ Always ensure tests pass before submitting changes. GitHub Actions runs tests on
 - **Heuristics**: Write patterns to minimize false positives. Patterns must be linear, safe from ReDoS attacks, and RE2 compatible. All heuristics must have tests.
 - **Don't refactor unrelated code.** Keep changes scoped to the task at hand.
 
-## Generated and script maintained files — do not edit by hand
+## Generated and script maintained files -- do not edit by hand
 
 - `.gitmodules`
 - `grammars.yml`

@@ -1,10 +1,18 @@
 # Linguist
 
-[![Actions Status](https://github.com/github/linguist/workflows/Run%20Tests/badge.svg)](https://github.com/github/linguist/actions) 
+![Linguist BuildLang fork hero](docs/brand/linguist-buildlang-hero.svg)
+
+[![Actions Status](https://github.com/github/linguist/workflows/Run%20Tests/badge.svg)](https://github.com/github/linguist/actions)
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/github-linguist/linguist)
 
 This library is used on GitHub.com to detect blob languages, ignore binary or vendored files, suppress generated files in diffs, and generate language breakdown graphs.
+
+## Current status
+
+This repository is a HarperZ9 fork of `github/linguist` used to prepare, test, and document BuildLang language-detection work before it is proposed upstream. Public naming for the language series is **BuildLang**, the compiler command is **`buildc`**, and the source extension is **`.bld`**.
+
+The fork keeps upstream Linguist behavior intact unless a branch is explicitly changing language metadata, samples, heuristics, or delivery infrastructure. The intended public value is practical: make BuildLang projects visible to developer tools while preserving Linguist's evidence requirements for language additions.
 
 ## Documentation
 
@@ -12,6 +20,19 @@ This library is used on GitHub.com to detect blob languages, ignore binary or ve
 - [Change Linguist's behaviour with overrides](/docs/overrides.md)
 - [Troubleshooting](/docs/troubleshooting.md)
 - [Contributing guidelines](CONTRIBUTING.md)
+- [Fork usage guide](USAGE.md)
+
+## For developers
+
+Use the upstream test path for behavior changes and the public delivery sweep for repository presentation changes:
+
+```bash
+bundle exec rake test
+bundle exec script/cross-validation --test
+python -m public_surface_sweeper . --summary
+```
+
+BuildLang-related changes should keep `.bld` samples, language metadata, heuristics, and documentation aligned. Do not rename this fork or claim upstream acceptance until an upstream PR is merged.
 
 ## Installation
 

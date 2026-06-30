@@ -21,7 +21,7 @@ jobs:
       matrix:
         ruby: [ '3.3', '3.2', '3.1' ]
     steps:
-    - uses: actions/checkout@v1
+    - uses: actions/checkout@v7
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
       with:
@@ -42,7 +42,7 @@ jobs:
     name: Test Dockerfile
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v1
+    - uses: actions/checkout@v7
     - name: Build container
       run: docker build -t linguist .
     - name: Analyse current directory
@@ -53,7 +53,7 @@ jobs:
     name: Classifier cross-validation
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
       with:
